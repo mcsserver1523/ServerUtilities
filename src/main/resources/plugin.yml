@@ -1,0 +1,86 @@
+name: ServerUtilities
+version: '2.4.1'
+main: de.serverutilities.ServerUtilitiesPlugin
+api-version: '26.1'
+author: ServerUtilities
+description: Scoreboard, economy and dynamic market plugin.
+commands:
+  tpa:
+    description: Request teleportation to a player
+    usage: /tpa <player>
+  tpahere:
+    description: Invite a player to teleport to you
+    usage: /tpahere <player>
+  tpaccept:
+    description: Accept a teleport request
+    usage: /tpaccept [player]
+  tpdeny:
+    description: Decline a teleport request
+    usage: /tpdeny [player]
+  ban:
+    description: Temporarily or permanently ban a player
+    usage: /ban <player|UUID> "reason" <days>
+    permission: serverutilities.admin
+  pardon:
+    description: Remove a player ban
+    usage: /pardon <player|UUID>
+    permission: serverutilities.admin;minecraft.command.pardon
+  unban:
+    description: Remove a plugin ban
+    usage: /unban <player|UUID>
+    permission: serverutilities.admin
+  market:
+    description: Browse, search, buy, or sell market items
+    usage: /market [buy|sell <item> <quantity>|search <item>]
+  balance:
+    description: Manage a player balance
+    usage: /balance <player> <set|add|withdraw|remove> <amount> or /balance <player> <amount>
+    permission: serverutilities.admin
+  checkbalance:
+    description: View a balance and account history
+    usage: /checkbalance <player>
+    permission: serverutilities.admin
+  checkhistory:
+    description: View a player's trade history
+    usage: /checkhistory <player> [count]
+    permission: serverutilities.admin
+  tode:
+    description: Set a player's death count
+    usage: /tode <player> <count>
+    permission: serverutilities.admin
+  checktode:
+    description: View a player's death count
+    usage: /checktode <player>
+    permission: serverutilities.admin
+  resetmarket:
+    description: Reset one or all market prices
+    usage: /resetmarket [item]
+    permission: serverutilities.admin
+  sell:
+    description: Choose items to sell
+    usage: /sell
+  sellall:
+    description: Alle verkäuflichen Artikel vor dem Verkauf prüfen
+    usage: /sellall
+  setmarket:
+    description: Manage market listings
+    usage: /setmarket
+    permission: serverutilities.admin
+  settings:
+    description: Manage language and server settings
+    usage: /settings [option] [value]
+    permission: serverutilities.admin
+  donate:
+    description: Donate to a player or the server bank
+    usage: /donate <player|serverbank> <amount>
+  donateconfirm:
+    description: Confirm a donation
+    usage: /donateconfirm <code>
+  serverbank:
+    description: Manage the server bank and view transactions
+    usage: /serverbank <set|add|withdraw|remove> <amount> or /serverbank <in|out> [count]
+    permission: serverutilities.admin
+permissions:
+  serverutilities.admin:
+    description: Access to all ServerUtilities admin commands.
+    default: op

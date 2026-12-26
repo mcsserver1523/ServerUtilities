@@ -1,0 +1,435 @@
+# Available languages are en (English) and de (German).
+language: en
+
+settings:
+  scoreboard-enabled: true
+  market-enabled: true
+  deaths-enabled: true
+  history-enabled: true
+
+features:
+  scoreboard: true
+  market: true
+  deaths: true
+  history: true
+  donations: true
+  server-bank: true
+  market-graphs: true
+  balance-graphs: true
+  sell-gui: true
+  sellall: true
+  direct-market-commands: true
+  market-search: true
+
+teleport:
+  timeout-seconds: 60
+
+performance:
+  save-delay-ticks: 100
+
+scoreboard:
+  # Sidebar title. Keep the quotes. Example: "&b&lMy Server" (aqua, bold).
+  title: "&6ServerUtilities"
+  show-player: true
+  show-stats: true
+  show-money: true
+  show-deaths: true
+  show-community: true
+  show-server-bank: true
+
+economy:
+  starting-balance: 1000.0
+  allow-negative-admin-withdraw: false
+
+history:
+  trade-retention-hours: 48
+  max-trade-entries: 100
+  default-command-amount: 25
+  balance-history-max-points: 500
+
+server-bank:
+  enabled: true
+  first-join-deposit: 1000.0
+  weekly:
+    enabled: true
+    day: MONDAY
+    hour: 0
+    minute: 0
+    timezone: Europe/Berlin
+    # Added BEFORE distribution for each eligible player. The existing key is kept for upgrades.
+    deposit-per-player-after-payout: 1000.0
+    clear-history-after-refill: true
+  history:
+    max-entries: 500
+    default-command-amount: 25
+
+donations:
+  enabled: true
+  player-tax-percent: 10.0
+  direct-server-bank-tax-percent: 0.0
+  broadcast-server-bank-donations: true
+  require-click-confirmation: true
+
+commands:
+  balance-enabled: true
+  checkbalance-enabled: true
+  checkhistory-enabled: true
+  tode-enabled: true
+  checktode-enabled: true
+  resetmarket-enabled: true
+  setmarket-enabled: true
+  serverbank-enabled: true
+
+market:
+  balance-version: 3
+  # Base price = max(baseprice_low, baseprice_high / item stock)
+  baseprice_high: 10000.0
+  # Minimum base price for very common items
+  baseprice_low: 0.05
+  price-change-percent-per-stack: 0.01
+  min-price: 0.01
+  # Percentage of each item’s base price. Set either limit to 0 to disable it.
+  min-price-percent: 10.0
+  max-price-percent: 1000.0
+  sell-tax-percent: 0.3
+  # Minimum per sale, including a mixed basket. Set to 0 for percentage only.
+  sell-tax-minimum: 15.0
+  price-history-max-points: 500
+  stabilization:
+    enabled: true
+    interval-hours: 24
+    factor-percent: 10.0
+  gui:
+    show-sell-tax-lore: true
+  categories:
+    mining:
+      name: Steinbruch und Erze
+      icon: NETHERITE_PICKAXE
+      items:
+        minecraft:stone: 100000
+        minecraft:cobblestone: 100000
+        minecraft:andesite: 100000
+        minecraft:polished_andesite: 100000
+        minecraft:diorite: 100000
+        minecraft:polished_diorite: 100000
+        minecraft:granite: 100000
+        minecraft:polished_granite: 100000
+        minecraft:tuff: 100000
+        minecraft:polished_tuff: 100000
+        minecraft:calcite: 33333
+        minecraft:dripstone_block: 33333
+        minecraft:deepslate: 66667
+        minecraft:cobbled_deepslate: 66667
+        minecraft:obsidian: 2500
+        minecraft:coal: 10000
+        minecraft:coal_block: 1111
+        minecraft:coal_ore: 4000
+        minecraft:deepslate_coal_ore: 4000
+        minecraft:copper_ingot: 8000
+        minecraft:copper_block: 889
+        minecraft:copper_ore: 800
+        minecraft:deepslate_copper_ore: 800
+        minecraft:raw_copper: 8000
+        minecraft:raw_copper_block: 889
+        minecraft:iron_ingot: 2000
+        minecraft:iron_block: 222
+        minecraft:iron_ore: 909
+        minecraft:deepslate_iron_ore: 909
+        minecraft:raw_iron: 2000
+        minecraft:raw_iron_block: 222
+        minecraft:gold_ingot: 1000
+        minecraft:gold_block: 111
+        minecraft:gold_ore: 455
+        minecraft:deepslate_gold_ore: 455
+        minecraft:raw_gold: 1000
+        minecraft:raw_gold_block: 111
+        minecraft:diamond: 99
+        minecraft:diamond_block: 11
+        minecraft:diamond_ore: 44
+        minecraft:deepslate_diamond_ore: 44
+        minecraft:emerald: 3333
+        minecraft:emerald_block: 370
+        minecraft:emerald_ore: 1429
+        minecraft:deepslate_emerald_ore: 1429
+        minecraft:lapis_lazuli: 13333
+        minecraft:lapis_block: 1481
+        minecraft:lapis_ore: 909
+        minecraft:deepslate_lapis_ore: 909
+        minecraft:redstone: 16667
+        minecraft:redstone_block: 1852
+        minecraft:redstone_ore: 2500
+        minecraft:deepslate_redstone_ore: 2500
+        minecraft:amethyst_block: 2500
+        minecraft:anvil: 65
+
+    lumber:
+      name: Holzfäller
+      icon: IRON_AXE
+      items:
+        minecraft:oak_log: 10000
+        minecraft:oak_planks: 40000
+        minecraft:oak_sapling: 20000
+        minecraft:spruce_log: 10000
+        minecraft:spruce_planks: 40000
+        minecraft:spruce_sapling: 20000
+        minecraft:birch_log: 10000
+        minecraft:birch_planks: 40000
+        minecraft:birch_sapling: 20000
+        minecraft:jungle_log: 10000
+        minecraft:jungle_planks: 40000
+        minecraft:jungle_sapling: 16000
+        minecraft:acacia_log: 10000
+        minecraft:acacia_planks: 40000
+        minecraft:acacia_sapling: 18000
+        minecraft:dark_oak_log: 10000
+        minecraft:dark_oak_planks: 40000
+        minecraft:dark_oak_sapling: 16000
+        minecraft:mangrove_log: 10000
+        minecraft:mangrove_planks: 40000
+        minecraft:mangrove_propagule: 14000
+        minecraft:cherry_log: 10000
+        minecraft:cherry_planks: 40000
+        minecraft:cherry_sapling: 14000
+        minecraft:pale_oak_log: 10000
+        minecraft:pale_oak_planks: 40000
+        minecraft:pale_oak_sapling: 14000
+        minecraft:oak_leaves: 125000
+        minecraft:spruce_leaves: 125000
+        minecraft:birch_leaves: 125000
+        minecraft:jungle_leaves: 125000
+        minecraft:acacia_leaves: 125000
+        minecraft:dark_oak_leaves: 125000
+        minecraft:mangrove_leaves: 125000
+        minecraft:cherry_leaves: 125000
+        minecraft:pale_oak_leaves: 125000
+        minecraft:azalea_leaves: 125000
+        minecraft:flowering_azalea_leaves: 125000
+
+    nether_end:
+      name: Nether und End
+      icon: NETHERRACK
+      items:
+        minecraft:smooth_basalt: 66667
+        minecraft:netherrack: 220000
+        minecraft:soul_sand: 33333
+        minecraft:soul_soil: 33333
+        minecraft:basalt: 66667
+        minecraft:blackstone: 66667
+        minecraft:gilded_blackstone: 1000
+        minecraft:nether_bricks: 50000
+        minecraft:magma_block: 9000
+        minecraft:glowstone: 4500
+        minecraft:shroomlight: 4200
+        minecraft:crying_obsidian: 600
+        minecraft:ancient_debris: 20
+        minecraft:nether_gold_ore: 1000
+        minecraft:nether_quartz_ore: 2222
+        minecraft:quartz: 5000
+        minecraft:quartz_block: 1250
+        minecraft:nether_wart_block: 5000
+        minecraft:warped_wart_block: 5000
+        minecraft:crimson_fungus: 9000
+        minecraft:warped_fungus: 9000
+        minecraft:crimson_stem: 10000
+        minecraft:crimson_planks: 40000
+        minecraft:crimson_hyphae: 7519
+        minecraft:crimson_roots: 50000
+        minecraft:warped_stem: 10000
+        minecraft:warped_planks: 40000
+        minecraft:warped_hyphae: 7519
+        minecraft:warped_roots: 50000
+        minecraft:bone_block: 6667
+        minecraft:lodestone: 1739
+
+    farming_nature:
+      name: Farmer und Natur
+      icon: GOLDEN_HOE
+      items:
+        minecraft:leather: 5000
+        minecraft:wheat: 33333
+        minecraft:wheat_seeds: 180000
+        minecraft:carrot: 50000
+        minecraft:potato: 50000
+        minecraft:poisonous_potato: 60000
+        minecraft:beetroot: 50000
+        minecraft:beetroot_seeds: 180000
+        minecraft:pumpkin: 12500
+        minecraft:carved_pumpkin: 25000
+        minecraft:pumpkin_seeds: 100000
+        minecraft:melon: 5556
+        minecraft:melon_slice: 50000
+        minecraft:melon_seeds: 100000
+        minecraft:sugar_cane: 50000
+        minecraft:sweet_berries: 50000
+        minecraft:cactus: 50000
+        minecraft:cocoa_beans: 50000
+        minecraft:brown_mushroom: 25000
+        minecraft:red_mushroom: 25000
+        minecraft:bread: 11111
+        minecraft:baked_potato: 50000
+        minecraft:hay_block: 3704
+        minecraft:rabbit_stew: 4500
+        minecraft:beef: 6667
+        minecraft:porkchop: 6667
+        minecraft:chicken: 6667
+        minecraft:mutton: 6667
+        minecraft:rabbit: 6667
+        minecraft:egg: 100000
+        minecraft:feather: 25000
+        minecraft:rabbit_hide: 20000
+        minecraft:rabbit_foot: 1500
+
+    water_fishing:
+      name: Wasser und Fischen
+      icon: FISHING_ROD
+      items:
+        minecraft:cod: 10000
+        minecraft:salmon: 10000
+        minecraft:tropical_fish: 6500
+        minecraft:pufferfish: 5000
+        minecraft:ink_sac: 14000
+        minecraft:glow_ink_sac: 7500
+        minecraft:lily_pad: 18000
+        minecraft:nautilus_shell: 300
+        minecraft:fishing_rod: 7407
+        minecraft:water_bucket: 667
+        minecraft:sea_pickle: 12000
+        minecraft:ice: 50000
+        minecraft:packed_ice: 5556
+        minecraft:blue_ice: 617
+        minecraft:sponge: 200
+        minecraft:wet_sponge: 200
+        minecraft:prismarine: 5000
+        minecraft:prismarine_bricks: 4200
+        minecraft:dark_prismarine: 3300
+        minecraft:brain_coral_block: 2500
+        minecraft:bubble_coral_block: 2500
+        minecraft:fire_coral_block: 2500
+        minecraft:horn_coral_block: 2500
+        minecraft:tube_coral_block: 2500
+
+    colors_deco:
+      name: Farben und Deko
+      icon: WHITE_DYE
+      items:
+        minecraft:glass: 66667
+        minecraft:dandelion: 50000
+        minecraft:poppy: 50000
+        minecraft:blue_orchid: 50000
+        minecraft:allium: 50000
+        minecraft:azure_bluet: 50000
+        minecraft:red_tulip: 50000
+        minecraft:orange_tulip: 50000
+        minecraft:white_tulip: 50000
+        minecraft:pink_tulip: 50000
+        minecraft:oxeye_daisy: 50000
+        minecraft:cornflower: 50000
+        minecraft:lily_of_the_valley: 50000
+        minecraft:lilac: 25000
+        minecraft:rose_bush: 25000
+        minecraft:peony: 25000
+        minecraft:white_dye: 66667
+        minecraft:light_gray_dye: 66667
+        minecraft:gray_dye: 66667
+        minecraft:black_dye: 66667
+        minecraft:brown_dye: 66667
+        minecraft:red_dye: 66667
+        minecraft:orange_dye: 66667
+        minecraft:yellow_dye: 66667
+        minecraft:lime_dye: 66667
+        minecraft:green_dye: 66667
+        minecraft:cyan_dye: 66667
+        minecraft:light_blue_dye: 66667
+        minecraft:blue_dye: 66667
+        minecraft:purple_dye: 66667
+        minecraft:magenta_dye: 66667
+        minecraft:pink_dye: 66667
+        minecraft:white_wool: 20000
+        minecraft:light_gray_wool: 20000
+        minecraft:gray_wool: 20000
+        minecraft:black_wool: 20000
+        minecraft:brown_wool: 20000
+        minecraft:red_wool: 20000
+        minecraft:orange_wool: 20000
+        minecraft:yellow_wool: 20000
+        minecraft:lime_wool: 20000
+        minecraft:green_wool: 20000
+        minecraft:cyan_wool: 20000
+        minecraft:light_blue_wool: 20000
+        minecraft:blue_wool: 20000
+        minecraft:purple_wool: 20000
+        minecraft:magenta_wool: 20000
+        minecraft:pink_wool: 20000
+        minecraft:white_terracotta: 30303
+        minecraft:light_gray_terracotta: 30303
+        minecraft:gray_terracotta: 30303
+        minecraft:black_terracotta: 30303
+        minecraft:brown_terracotta: 30303
+        minecraft:red_terracotta: 30303
+        minecraft:orange_terracotta: 30303
+        minecraft:yellow_terracotta: 30303
+        minecraft:lime_terracotta: 30303
+        minecraft:green_terracotta: 30303
+        minecraft:cyan_terracotta: 30303
+        minecraft:light_blue_terracotta: 30303
+        minecraft:blue_terracotta: 30303
+        minecraft:purple_terracotta: 30303
+        minecraft:magenta_terracotta: 30303
+        minecraft:pink_terracotta: 30303
+        minecraft:white_glazed_terracotta: 30303
+        minecraft:light_gray_glazed_terracotta: 30303
+        minecraft:gray_glazed_terracotta: 30303
+        minecraft:black_glazed_terracotta: 30303
+        minecraft:brown_glazed_terracotta: 30303
+        minecraft:red_glazed_terracotta: 30303
+        minecraft:orange_glazed_terracotta: 30303
+        minecraft:yellow_glazed_terracotta: 30303
+        minecraft:lime_glazed_terracotta: 30303
+        minecraft:green_glazed_terracotta: 30303
+        minecraft:cyan_glazed_terracotta: 30303
+        minecraft:light_blue_glazed_terracotta: 30303
+        minecraft:blue_glazed_terracotta: 30303
+        minecraft:purple_glazed_terracotta: 30303
+        minecraft:magenta_glazed_terracotta: 30303
+        minecraft:pink_glazed_terracotta: 30303
+
+    miscellaneous:
+      name: Verschiedenes
+      icon: CRAFTING_TABLE
+      items:
+        minecraft:bone: 20000
+        minecraft:string: 20000
+        minecraft:stick: 80000
+        minecraft:bowl: 53333
+        minecraft:rotten_flesh: 140000
+        minecraft:name_tag: 30303
+        minecraft:saddle: 909
+        minecraft:tripwire_hook: 3846
+        minecraft:leather_horse_armor: 714
+        minecraft:copper_horse_armor: 1667
+        minecraft:iron_horse_armor: 400
+        minecraft:golden_horse_armor: 200
+        minecraft:diamond_horse_armor: 80
+        minecraft:netherite_horse_armor: 12
+        minecraft:chest: 5000
+        minecraft:hopper: 370
+        minecraft:trapped_chest: 2222
+        minecraft:sand: 66667
+        minecraft:red_sand: 66667
+        minecraft:gravel: 66667
+        minecraft:dirt: 125000
+        minecraft:coarse_dirt: 125000
+        minecraft:podzol: 60000
+        minecraft:mud: 125000
+        minecraft:mycelium: 45000
+        minecraft:clay: 30000
+        minecraft:sandstone: 16667
+        minecraft:chiseled_sandstone: 16667
+        minecraft:smooth_sandstone: 16667
+        minecraft:cut_sandstone: 16667
+        minecraft:red_sandstone: 16667
+        minecraft:chiseled_red_sandstone: 16667
+        minecraft:smooth_red_sandstone: 16667
+        minecraft:cut_red_sandstone: 16667
+        minecraft:bow: 5405
+        minecraft:leather_boots: 1250

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="de.serverutilities.LanguageTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-26T00:16:40.399Z" hostname="dev-laptop" time="0.264">
+  <properties/>
+  <testcase name="bookSwitchesLanguageAndSavesConfig()" classname="de.serverutilities.LanguageTest" time="0.201"/>
+  <testcase name="settingsAlwaysAvailableToAdminsOnly()" classname="de.serverutilities.LanguageTest" time="0.034"/>
+  <testcase name="translationsCoverMenusCommandsAndBundledMarketItems()" classname="de.serverutilities.LanguageTest" time="0.029"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

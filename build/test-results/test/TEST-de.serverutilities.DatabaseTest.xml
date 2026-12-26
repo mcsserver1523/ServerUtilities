@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="de.serverutilities.DatabaseTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-26T00:16:39.411Z" hostname="dev-laptop" time="0.556">
+  <properties/>
+  <testcase name="timedBanExpiresAcrossRestartButPayoutClockWaitsForJoin()" classname="de.serverutilities.DatabaseTest" time="0.29"/>
+  <testcase name="newInstallPersistsGraphAndTradeUpdatesWithoutCreatingLegacyFiles()" classname="de.serverutilities.DatabaseTest" time="0.073"/>
+  <testcase name="bannedPlayerStaysIneligibleUntilSuccessfulReturnEvenAcrossRestarts()" classname="de.serverutilities.DatabaseTest" time="0.05"/>
+  <testcase name="importsAllYamlOnceAndRetainsUpdatedRowsOnRestart()" classname="de.serverutilities.DatabaseTest" time="0.116"/>
+  <testcase name="failedImportDoesNotMarkDatabaseAsMigrated()" classname="de.serverutilities.DatabaseTest" time="0.011"/>
+  <testcase name="payoutIncludesWeeklyContributionOnlyForActivePlayersAndCarriesRemainder()" classname="de.serverutilities.DatabaseTest" time="0.012"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+]]></system-err>
+</testsuite>

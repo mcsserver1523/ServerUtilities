@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="de.serverutilities.SettingsCommandTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-26T00:16:40.875Z" hostname="dev-laptop" time="0.273">
+  <properties/>
+  <testcase name="mixedBasketPaysOneMinimumWithNoRoundingLoss()" classname="de.serverutilities.SettingsCommandTest" time="0.032"/>
+  <testcase name="invalidAndUnauthorizedChangesDoNotSave()" classname="de.serverutilities.SettingsCommandTest" time="0.075"/>
+  <testcase name="liveLimitCommandsClampStoredPricesAndAllowZero()" classname="de.serverutilities.SettingsCommandTest" time="0.053"/>
+  <testcase name="allEditableOptionsAreExposedAndValidated()" classname="de.serverutilities.SettingsCommandTest" time="0.053"/>
+  <testcase name="commandsPersistAndApplyToNewQuotesImmediately()" classname="de.serverutilities.SettingsCommandTest" time="0.036"/>
+  <testcase name="migrationUpdatesOldDefaultAndPreservesIntentionalOverrides()" classname="de.serverutilities.SettingsCommandTest" time="0.019"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

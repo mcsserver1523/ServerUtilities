@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="de.serverutilities.MarketBalanceTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-26T00:16:40.677Z" hostname="dev-laptop" time="0.04">
+  <properties/>
+  <testcase name="buyingInputsAndSellingCraftsDoesNotCreateMoneyAtBasePrices()" classname="de.serverutilities.MarketBalanceTest" time="0.003"/>
+  <testcase name="upgradesOldDefaultsOnlyOnceAndRetainsPriceHistory()" classname="de.serverutilities.MarketBalanceTest" time="0.016"/>
+  <testcase name="compressionAndUnpackingAreBalancedInBothDirections()" classname="de.serverutilities.MarketBalanceTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

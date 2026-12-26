@@ -1,0 +1,40 @@
+plugins {
+    id 'java'
+}
+
+group = 'de.serverutilities'
+version = '2.4.1'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+dependencies {
+    def paper = 'io.papermc.paper:paper-api:26.1.1.build.8-alpha'
+    compileOnly paper
+    testCompileOnly paper
+    testRuntimeOnly providers.gradleProperty('testPaperVersion').map { "io.papermc.paper:paper-api:$it" }.orElse(paper)
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.13.4'
+    // Paper provides the driver at runtime. Use real SQLite for integration tests.
+    testRuntimeOnly 'org.xerial:sqlite-jdbc:3.49.1.0'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.13.4'
+    testImplementation 'org.mockito:mockito-core:5.20.0'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+}
+
+jar {
+    archiveBaseName = 'ServerUtilities'
+}
+
+test {
+    useJUnitPlatform()
+    // Exercise the shipped classes and resources, including SQLite startup, from the JAR.
+    classpath = sourceSets.test.output + files(jar.archiveFile) + configurations.testRuntimeClasspath
+    systemProperty "pluginJar", jar.archiveFile.get().asFile.absolutePath
+}
